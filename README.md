@@ -34,7 +34,11 @@ jarvis-desktop/
 Prereqs: Windows 11 + PowerShell, Python 3.10+ (`python --version`). **No pip installs** — stdlib only.
 
 Get the app: download the ZIP from this repo's **Releases** (or green **Code → Download ZIP**)
-and unzip it — or `git clone <this-repo-url> jarvis-desktop` if you have Git.
+and unzip it — or clone if you have Git:
+
+```powershell
+git clone https://github.com/gargrenu1612-star/jarvis-desktop.git
+```
 
 ```powershell
 cd path\to\jarvis-desktop   # folder you unzipped / cloned into
