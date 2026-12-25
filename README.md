@@ -9,6 +9,9 @@ token-authenticated Python daemon on `127.0.0.1`, which owns all OS interaction.
 ```
 jarvis-desktop/
 ├── start.ps1 / start.cmd          one-command dev startup (Windows 11 / PowerShell)
+├── launch_jarvis.py               windowless (pythonw) double-click launcher — no console
+├── install_desktop_shortcut.ps1   puts the JARVIS icon shortcut on your Desktop
+├── assets/                        jarvis.ico / jarvis.png + make_icon.py (Pillow)
 ├── .env.example                   copy to .env (keys, port, provider — never commit .env)
 ├── config/
 │   └── policy.example.json        allowed roots, denylists, tiers, limits
@@ -45,6 +48,12 @@ cd path\to\jarvis-desktop   # folder you unzipped / cloned into
 .\start.ps1            # creates .env, starts daemon on 127.0.0.1:8765, opens the HUD
 # or: .\start.cmd
 ```
+
+**No console window (recommended):** run `.\install_desktop_shortcut.ps1` once to put a
+**JARVIS** shortcut (reactor-core icon, `assets\jarvis.ico`) on your Desktop. Double-clicking
+it launches via `pythonw` — no command-prompt window — and opens the HUD in your browser.
+Stop it via Task Manager (`pythonw.exe`) or the HUD's Pause/Abort controls; errors (if any)
+land in `data\launcher.log`. Icon source/regenerator: `assets\make_icon.py` (needs Pillow).
 
 Optional real LLM brain (otherwise the offline intent router runs — `open notepad`,
 `screenshot`, `diagnostics`, `list windows`, volume, typing… all work with no model):
