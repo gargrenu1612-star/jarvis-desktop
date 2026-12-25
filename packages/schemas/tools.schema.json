@@ -1,0 +1,38 @@
+{
+  "$comment": "Authoritative tool list is GET /api/tools (generated from services/daemon/jarvis_daemon/tools.py REGISTRY). This file pins the wire shapes.",
+  "ChatRequest": {
+    "type": "object", "required": ["message"],
+    "properties": {
+      "message": {"type": "string"},
+      "mode": {"enum": ["chat", "plan", "auto-safe"], "default": "chat"}
+    }
+  },
+  "ToolCall": {
+    "type": "object", "required": ["tool", "args"],
+    "properties": {"tool": {"type": "string"}, "args": {"type": "object"}}
+  },
+  "LLMDecision": {
+    "type": "object",
+    "properties": {
+      "reply": {"type": "string"},
+      "tool_calls": {"type": "array", "items": {"$ref": "#/ToolCall"}}
+    }
+  },
+  "ActionCard": {
+    "type": "object",
+    "properties": {
+      "tool": {"type": "string"}, "args": {"type": "object"},
+      "tier": {"enum": ["read", "low", "high"]},
+      "status": {"enum": ["planned", "pending", "ok", "error", "blocked", "denied", "aborted", "approval_required"]},
+      "preview": {"type": "string"},
+      "approval_id": {"type": "string"},
+      "undo": {"$ref": "#/ToolCall"},
+      "result": {"type": "object"}
+    }
+  },
+  "tiers": {
+    "read": ["list_windows", "list_processes", "get_system_info", "list_files", "read_file", "search_files", "inspect_file", "screenshot", "clipboard_read"],
+    "low": ["open_app", "focus_app", "close_app", "media_control", "set_volume", "set_brightness", "clipboard_write", "press_keys", "type_text", "write_file (new)", "move_path (no overwrite)", "zip_path", "arrange_windows"],
+    "high": ["delete_path", "kill_process", "power_action", "run_shell", "write_file (overwrite)", "move_path (overwrite)"]
+  }
+}

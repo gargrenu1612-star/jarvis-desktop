@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JARVIS</title><link rel="stylesheet" href="/app.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div class="brand"><span id="statusDot" class="dot"></span><strong>J.A.R.V.I.S.</strong>
+      <span id="providerBadge" class="badge">connecting…</span></div>
+    <div class="top-actions">
+      <button id="pauseBtn" title="Kill-switch: pause all actions">⏸ Pause All Actions</button>
+      <button id="abortBtn" title="Abort running task">■ Abort</button>
+      <button id="inspectorBtn" title="Toggle inspector (logs / policy / workflows)">Inspector</button>
+      <button id="settingsBtn" title="Set daemon token manually">⚙</button>
+    </div>
+  </header>
+
+  <div id="main">
+    <section id="feedWrap">
+      <div id="feed" aria-live="polite"></div>
+      <div id="palette" class="hidden">
+        <input id="paletteInput" placeholder="Type a command — workflows, screenshot, diagnostics, pause, clear…">
+        <div id="paletteList"></div>
+        <div class="hint">Ctrl+K / Alt+Space · ↑↓ navigate · Enter run · Esc close</div>
+      </div>
+    </section>
+    <aside id="inspector" class="hidden">
+      <h3>Inspector</h3>
+      <h4>Workflows</h4><div id="wfList"></div>
+      <h4>Permissions</h4><pre id="policyView">…</pre>
+      <h4>Audit log (latest)</h4><div id="auditView" class="logs">…</div>
+    </aside>
+  </div>
+
+  <footer id="composer">
+    <div id="chips">
+      <button class="chip" data-wf="focus_mode">⚡ Focus Mode</button>
+      <button class="chip" data-wf="workspace_cleanup">🧹 Cleanup Downloads (dry-run)</button>
+      <button class="chip" data-wf="system_diagnostics">🩺 Diagnostics</button>
+      <button class="chip" data-cmd="screenshot">📸 Screenshot</button>
+      <button class="chip" data-cmd="list windows">🪟 List windows</button>
+    </div>
+    <div id="inputRow">
+      <label id="attachBtn" title="Attach a text file">📎<input id="attachInput" type="file" accept=".txt,.md,.py,.json,.csv,.log" hidden></label>
+      <span id="attachChip"></span>
+      <input id="msg" placeholder="Ask JARVIS anything, or tell it to act — “open notepad”, “diagnostics”…  (Ctrl+K for commands)" autocomplete="off">
+      <button id="micBtn" title="Push-to-talk (where the browser supports speech recognition)">🎤</button>
+      <div id="modeSel" role="tablist">
+        <button data-mode="chat" class="active">Chat</button><button data-mode="plan">Plan</button><button data-mode="auto-safe">Auto-Safe</button>
+      </div>
+      <button id="sendBtn">Send</button>
+    </div>
+    <div id="voiceRow"><label><input type="checkbox" id="ttsToggle"> Speak replies</label>
+      <span class="hint">Chat = approvals for writes · Plan = preview first · Auto-Safe = low-risk auto, high-risk still asks</span></div>
+  </footer>
+</div>
+<script src="/config.js"></script><script src="/app.js"></script>
+</body></html>

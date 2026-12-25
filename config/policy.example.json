@@ -1,0 +1,14 @@
+{
+  "allowed_roots": ["~", "."],
+  "denied_paths": ["C:\\Windows", "C:\\Program Files", "C:\\Program Files (x86)"],
+  "denied_filenames": [".env", "token.txt", "agent.env", "id_rsa", "credentials.json"],
+  "command_denylist": [
+    "format ", "diskpart", "cipher /w", "rm -rf /", "del /s /q c:\\",
+    "remove-item -recurse c:\\", "vssadmin delete",
+    "bcdedit", "reg delete", "set-mppreference -disablerealtimemonitoring"
+  ],
+  "max_turns": 6,
+  "shell_timeout_seconds": 30,
+  "low_risk_auto_in_modes": ["auto-safe"],
+  "always_confirm_tools": ["run_shell", "delete_path", "kill_process", "power_action"]
+}
